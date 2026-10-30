@@ -27,7 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .hero-desc{font-size:20px;color:var(--muted);max-width:500px;line-height:1.6;font-weight:300;margin-bottom:52px}
 .hero-desc strong{color:var(--text);font-weight:600}
 #rotating-city{display:inline-block;transition:opacity 0.3s ease,transform 0.3s ease;color:var(--platinum)}
-.waitlist-wrap{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.waitlist-wrap{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .waitlist-row{display:flex;gap:8px;width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:6px 6px 6px 16px}
 .waitlist-row input{flex:1;background:none;border:none;outline:none;font-size:15px;color:var(--text);font-family:inherit;min-width:0}
 .waitlist-row input::placeholder{color:var(--dim)}
@@ -87,7 +87,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
 .legal-page ul{padding-left:20px;margin-bottom:12px}
 .legal-page a{color:var(--platinum)}
 #main-content{display:block}
-@media(max-width:768px){nav{padding:14px 20px}.nav-links{display:none}.audience-grid,.steps-grid{grid-template-columns:1fr}.stat+.stat{border-left:none;border-top:1px solid var(--border)}.stats{flex-direction:column}.divider{margin:0 20px}footer{flex-direction:column;padding:32px 24px}}
+@media(max-width:768px){nav{padding:14px 20px}.nav-links{display:none}.audience-grid,.steps-grid{grid-template-columns:1fr}.stat+.stat{border-left:none;border-top:1px solid var(--border)}.stats{flex-direction:column}.divider{margin:0 20px}footer{flex-direction:column;padding:32px 24px}.waitlist-row{flex-wrap:wrap;padding:10px}.waitlist-row input{flex:1 1 100%;height:40px}.waitlist-row select{flex:1 1 auto;height:40px}.waitlist-row .btn-submit{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -111,8 +111,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
   <p class="hero-desc">Stop scrolling five apps to find one good night out. Locay puts <strong>the best <span id="rotating-city">NYC</span> events</strong> in a single swipe feed.</p>
   <div class="waitlist-wrap">
     <form class="waitlist-row" onsubmit="handleWaitlist(event)">
-      <input id="wl-email" type="email" placeholder="your@email.com" required/>
-      <select id="wl-role"><option value="attendee">I want to find events</option><option value="planner">I want to list events</option></select>
+      <input id="wl-email" name="email" type="email" placeholder="your@email.com" required/>
+      <select id="wl-city" name="city" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
+      <select id="wl-role" name="role"><option value="attendee">I want to find events</option><option value="planner">I want to list events</option></select>
       <button type="submit" class="btn-submit">join waitlist</button>
     </form>
     <div class="success-msg" id="success-msg">You are on the list. We will reach out before launch.</div>
@@ -191,11 +192,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
 <section class="cta-section">
   <h2>your next night out starts here</h2>
   <p>Join the waitlist. Be first.</p>
-  <form class="waitlist-row" style="max-width:460px;margin:0 auto" onsubmit="handleWaitlist2(event)">
-    <input id="wl-email-2" type="email" placeholder="your@email.com" required/>
+  <form class="waitlist-row" style="max-width:560px;margin:0 auto" onsubmit="handleWaitlist2(event)">
+    <input id="wl-email-2" name="email" type="email" placeholder="your@email.com" required/>
+    <select id="wl-city-2" name="city" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
     <button type="submit" class="btn-submit">join waitlist</button>
   </form>
-  <div class="success-msg" id="success-msg-2" style="max-width:460px;margin:12px auto 0">You are on the list. We will reach out before launch.</div>
+  <div class="success-msg" id="success-msg-2" style="max-width:560px;margin:12px auto 0">You are on the list. We will reach out before launch.</div>
 </section>
 <footer>
   <span class="footer-logo">locay</span>
@@ -247,8 +249,18 @@ window.addEventListener('resize',()=>{resize();initParticles()});
 function showMain(){document.getElementById('main-content').style.display='block';document.getElementById('privacy-page').classList.remove('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showPrivacy(){document.getElementById('main-content').style.display='none';document.getElementById('privacy-page').classList.add('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showTerms(){document.getElementById('main-content').style.display='none';document.getElementById('terms-page').classList.add('active');document.getElementById('privacy-page').classList.remove('active');window.scrollTo(0,0)}
-function handleWaitlist(e){e.preventDefault();document.querySelector('.waitlist-row').style.display='none';document.getElementById('success-msg').style.display='block'}
-function handleWaitlist2(e){e.preventDefault();e.target.style.display='none';document.getElementById('success-msg-2').style.display='block'}
+const WAITLIST_URL='https://script.google.com/macros/s/AKfycbxCWef0NnDu55T2-6KrzB7HOblzqKwk_tvcIsDaJH1H9i7NONjx9KjeR34poTyPAOK2lg/exec';
+function submitWaitlist(e,successId){
+  e.preventDefault();
+  const form=e.target;
+  const btn=form.querySelector('.btn-submit');
+  btn.disabled=true;btn.textContent='joining...';
+  fetch(WAITLIST_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
+    .then(()=>{form.style.display='none';document.getElementById(successId).style.display='block'})
+    .catch(()=>{btn.disabled=false;btn.textContent='join waitlist';alert('Something went wrong. Please try again.')});
+}
+function handleWaitlist(e){submitWaitlist(e,'success-msg')}
+function handleWaitlist2(e){submitWaitlist(e,'success-msg-2')}
 function toggleFaq(btn){btn.closest('.faq-item').classList.toggle('open')}
 </script>
 </body>
