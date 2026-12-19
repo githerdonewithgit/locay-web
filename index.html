@@ -3,265 +3,508 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Locay - Nightlife, Found.</title>
+<title>Locay · nightlife, found</title>
+<meta name="description" content="Locay puts the best events in your city in one swipe feed. Launching in New York first. Join the waitlist."/>
+<meta name="theme-color" content="#070709"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070709;--surface:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.07);--text:#f0efed;--muted:#7a8a96;--dim:#3a4855;--platinum:#e5e4e2;--blue:#536878;--yes:#5cd4a0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(7,7,9,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.nav-logo{font-size:20px;font-weight:900;color:var(--text);text-decoration:none;cursor:pointer;letter-spacing:-0.5px}
-.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
-.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;cursor:pointer;transition:color 0.15s}
+:root{
+  --bg:#070709;--surface:#0e1013;--surface-2:#14171b;
+  --line:rgba(229,228,226,0.08);--line-strong:rgba(229,228,226,0.16);
+  --text:#f0efed;--muted:#8a98a3;--platinum:#e5e4e2;--on-platinum:#070709;
+  --amber:#f2a93b;--yes:#5cd4a0;--no:#ff8a80;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(0.2,0,0,1);
+  --t-night:#1b1430;--t-day:#2a2014;--t-music:#0f1f2b;--t-well:#12231b;--t-talk:#1a1c24;--t-comedy:#2a1519;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.i{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--platinum);outline-offset:2px;border-radius:4px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(7,7,9,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:600;color:var(--text);text-decoration:none;cursor:pointer;letter-spacing:-0.01em}
+.nav-right{display:flex;align-items:center;gap:32px}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;transition:color 150ms var(--ease)}
 .nav-links a:hover{color:var(--text)}
-.nav-cta{height:36px;padding:0 18px;background:var(--platinum);color:#070709;font-size:13px;font-weight:700;border:none;border-radius:999px;cursor:pointer;font-family:inherit}
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 80px}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:32px;background:var(--surface)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--yes);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
-.hero h1{font-size:clamp(72px,13vw,160px);font-weight:900;letter-spacing:-6px;line-height:0.9;color:var(--text);margin-bottom:20px}
-.hero-sub{font-size:16px;font-weight:400;letter-spacing:6px;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
-.hero-desc{font-size:20px;color:var(--muted);max-width:500px;line-height:1.6;font-weight:300;margin-bottom:52px}
-.hero-desc strong{color:var(--text);font-weight:600}
-#rotating-city{display:inline-block;transition:opacity 0.3s ease,transform 0.3s ease;color:var(--platinum)}
-.waitlist-wrap{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.waitlist-row{display:flex;gap:8px;width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:6px 6px 6px 16px}
-.waitlist-row input{flex:1;background:none;border:none;outline:none;font-size:15px;color:var(--text);font-family:inherit;min-width:0}
-.waitlist-row input::placeholder{color:var(--dim)}
-.waitlist-row select{background:none;border:none;outline:none;font-size:13px;color:var(--muted);font-family:inherit;cursor:pointer;padding:0 8px}
-.waitlist-row select option{background:#1a2530;color:var(--text)}
-.btn-submit{height:44px;padding:0 24px;background:var(--platinum);color:#070709;font-size:14px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.waitlist-note{font-size:12px;color:var(--dim)}
-.success-msg{display:none;font-size:14px;color:var(--yes);padding:12px 20px;background:rgba(92,212,160,0.08);border:1px solid rgba(92,212,160,0.2);border-radius:10px;width:100%;text-align:center}
-.stats{position:relative;z-index:1;display:flex;justify-content:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);padding:28px 24px;flex-wrap:wrap}
-.stat{flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;padding:0 24px;text-align:center}
-.stat+.stat{border-left:1px solid var(--border)}
-.stat-num{font-size:28px;font-weight:800;color:var(--text);letter-spacing:-1px;margin-bottom:4px}
-.stat-label{font-size:12px;color:var(--muted);font-weight:500}
-.section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:100px 32px}
-.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:block}
-.section h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-1.5px;color:var(--text);margin-bottom:16px;line-height:1.1}
-.section-desc{font-size:17px;color:var(--muted);max-width:540px;line-height:1.65;margin-bottom:60px;font-weight:300}
-.audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.a-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px;transition:border-color 0.2s,transform 0.2s}
-.a-card:hover{border-color:rgba(229,228,226,0.15);transform:translateY(-2px)}
-.a-icon{font-size:36px;margin-bottom:20px;display:block}
-.a-card h3{font-size:22px;font-weight:800;color:var(--text);margin-bottom:10px}
-.a-card p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:24px;font-weight:300}
-.a-features{list-style:none;display:flex;flex-direction:column;gap:10px}
-.a-features li{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:10px}
-.a-features li::before{content:"to";color:var(--platinum);font-weight:700;font-size:12px;flex-shrink:0}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px}
-.step-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:block}
-.step-emoji{font-size:28px;margin-bottom:14px;display:block}
-.step h4{font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px}
-.step p{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300}
-.faq-list{display:flex;flex-direction:column;gap:2px;max-width:720px}
-.faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:none;border:none;font-size:15px;font-weight:600;color:var(--text);font-family:inherit;cursor:pointer;text-align:left;gap:16px}
-.faq-arrow{font-size:12px;color:var(--muted);transition:transform 0.2s}
-.faq-item.open .faq-arrow{transform:rotate(180deg)}
-.faq-a{display:none;padding:0 20px 18px;font-size:14px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* buttons and fields */
+.btn{height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--platinum);color:var(--on-platinum);font:500 14px/1 Inter,system-ui,sans-serif;border:none;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+.btn:hover{background:#fff}
+.btn:active{transform:scale(0.98)}
+.btn:disabled{opacity:0.6;cursor:default}
+.btn-sm{height:36px;padding:0 16px;font-size:13px}
+.field{height:44px;width:100%;padding:0 12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:400 15px Inter,system-ui,sans-serif;outline:none;transition:border-color 150ms var(--ease);-webkit-appearance:none;appearance:none}
+.field::placeholder{color:var(--muted)}
+.field:hover{border-color:rgba(229,228,226,0.24)}
+.field:focus{border-color:var(--platinum)}
+select.field{padding-right:36px;cursor:pointer;color:var(--text);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a98a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select.field:invalid{color:var(--muted)}
+select.field option{background:var(--surface-2);color:var(--text)}
+
+/* hero */
+.hero{max-width:1200px;margin:0 auto;padding:128px 32px 96px;min-height:min(100vh,880px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:64px;align-items:center}
+.hero-status{font-size:13px;color:var(--muted);margin-bottom:24px}
+.hero h1{font-size:clamp(48px,6.4vw,84px);font-weight:500;line-height:1;letter-spacing:-0.03em;margin-bottom:24px;text-wrap:balance}
+.hero-desc{font-size:19px;color:var(--muted);max-width:480px;line-height:1.55;margin-bottom:40px;text-wrap:pretty}
+.hero-desc strong{color:var(--text);font-weight:500}
+
+.waitlist{max-width:520px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.waitlist .field-email{grid-column:1/-1}
+.waitlist-note{font-size:13px;color:var(--muted);margin-top:12px}
+.form-error{display:none;font-size:13px;color:var(--no);margin-top:12px}
+
+/* admit-one success stub */
+.admit{display:none;max-width:520px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;position:relative}
+.admit-top{padding:16px 20px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
+.admit-top .i{color:var(--yes)}
+.admit-bottom{padding:12px 20px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* ticket stub signature */
+.perf{position:relative;height:0;border-top:1.5px dashed var(--line-strong)}
+.perf::before,.perf::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-9px}.perf::after{right:-9px}
+
+/* hero card stack */
+.stack{position:relative;justify-self:center;width:360px;max-width:100%;padding-top:32px}
+.card-back{position:absolute;left:0;right:0;top:0;height:240px;border-radius:16px;border:1px solid var(--line)}
+.card-back.b1{transform:scale(0.88);background:#0d2135;opacity:0.6}
+.card-back.b2{top:16px;transform:scale(0.94);background:#7c1d22;opacity:0.8}
+.swipe-actions{display:flex;justify-content:center;gap:16px;margin-top:20px}
+.swipe-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted)}
+
+/* event posting */
+.post{position:relative;border-radius:16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line-strong);display:flex;flex-direction:column}
+.stack .post{box-shadow:0 24px 48px -16px rgba(0,0,0,0.6)}
+.post-body{padding:16px 20px 20px}
+.post-type{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.post-type .i{width:16px;height:16px}
+.post-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.post-title{font-size:18px;font-weight:500;line-height:1.25}
+.post-host{font-size:13px;color:var(--muted);margin-top:2px}
+.post-saved{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.post-saved .i{width:16px;height:16px}
+.post-saved.on{color:var(--amber)}
+.post-saved.on .i{fill:var(--amber)}
+.post-meta{list-style:none;display:flex;flex-direction:column;gap:8px}
+.post-meta li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text);line-height:1.4}
+.post-meta .i{width:16px;height:16px;color:var(--muted);margin-top:1px}
+.post-meta .sub{color:var(--muted)}
+.post-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px}
+.featured{display:inline-block;font-size:12px;color:var(--amber);margin-top:12px}
+
+/* flyers: the content moment, so they get real color and type */
+.pw{container-type:inline-size}
+.poster{position:relative;overflow:hidden;aspect-ratio:1/1;padding:7cqw;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.stack .poster{aspect-ratio:4/5}
+.poster>*{position:relative;z-index:1}
+.poster::before{content:"";position:absolute;z-index:0}
+.pk{font-family:var(--mono);font-size:3.4cqw;letter-spacing:0.08em;text-transform:uppercase;opacity:0.75}
+.pb{font-weight:600;text-transform:uppercase;line-height:0.86;letter-spacing:-0.04em}
+.ps{font-size:4.4cqw;line-height:1.35;margin-top:3cqw}
+.pf{font-family:var(--mono);font-size:3.4cqw;letter-spacing:0.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:3cqw;border-top:1px solid currentColor;padding-top:3cqw}
+
+.p-night{background:#24124a;color:#f1e8ff}
+.p-night::before{width:110cqw;height:110cqw;right:-62cqw;top:-18cqw;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0.07) 0 1px,transparent 1px 2.4cqw),radial-gradient(circle,#c9a7ff 0 7cqw,#24124a 7cqw 9cqw,transparent 9cqw)}
+.p-night .pb{font-size:19cqw}
+.p-night .pf{color:#c9a7ff}
+
+.p-day{background:#f3e3c1;color:#3a1d0e}
+.p-day::before{width:78cqw;height:78cqw;right:-18cqw;top:-22cqw;border-radius:50%;background:#ef8636}
+.p-day .pb{font-size:22cqw}
+.p-day .ps{font-size:6cqw;font-weight:500}
+
+.p-music{background:#0d2135;color:#eadfc4}
+.p-music::before{inset:0;background:repeating-linear-gradient(to bottom,transparent 0 6cqw,rgba(234,223,196,0.09) 6cqw calc(6cqw + 1px))}
+.p-music .pb{font-size:24cqw;font-weight:500;text-transform:none;letter-spacing:-0.05em}
+
+.p-well{background:#1d4a34;color:#e6f2e8}
+.p-well::before{width:120cqw;height:64cqw;left:-10cqw;top:18cqw;border-radius:50%;border:1.5cqw solid rgba(230,242,232,0.12)}
+.p-well .pb{font-family:var(--mono);font-size:36cqw;font-weight:500;letter-spacing:-0.06em}
+.p-well .ps{font-size:6cqw;font-weight:500}
+
+.p-talk{background:#1b1d24;color:#e5e4e2}
+.p-talk::before{left:7cqw;right:7cqw;top:20cqw;height:1px;background:rgba(229,228,226,0.25)}
+.p-talk .pb{font-size:14cqw;font-weight:500;text-transform:none;letter-spacing:-0.03em;line-height:0.95}
+
+.p-comedy{background:#7c1d22;color:#fff0e6}
+.p-comedy::before{inset:0;background:repeating-linear-gradient(to bottom,transparent 0 5.6cqw,rgba(0,0,0,0.2) 5.6cqw 6.2cqw)}
+.p-comedy .pb{font-size:15.5cqw}
+.p-comedy .big-mic{position:absolute;right:5cqw;top:5cqw;width:26cqw;height:26cqw;stroke-width:1;opacity:0.9}
+
+/* photo flyers */
+.poster.photo{color:#fff;background:linear-gradient(to bottom,rgba(7,7,9,0.6) 0%,rgba(7,7,9,0.1) 30%,rgba(7,7,9,0.25) 55%,rgba(7,7,9,0.9) 100%),var(--img) center/cover no-repeat,#14171b}
+.poster.photo::before{display:none}
+.poster.photo .pk{opacity:0.85}
+.poster.photo .pb{text-shadow:0 2px 24px rgba(0,0,0,0.35)}
+.poster.photo .pf{color:#fff;border-top-color:rgba(255,255,255,0.5)}
+.p-day.photo .pb,.p-well.photo .pb{color:#fff}
+.poster.photo{justify-content:flex-start}
+.poster.photo>div:nth-of-type(2){margin-top:auto;margin-bottom:5cqw}
+
+/* stats */
+.stats{display:flex;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.stat{flex:1;max-width:320px;padding:24px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-num{display:block;font-size:24px;font-weight:500;margin-bottom:4px}
+.stat-label{font-size:13px;color:var(--muted)}
+
+/* sections */
+.section{max-width:1200px;margin:0 auto;padding:96px 32px;border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:none}
+.section-label{display:block;font-size:13px;color:var(--muted);margin-bottom:12px}
+.section h2{font-size:clamp(32px,3.6vw,44px);font-weight:500;letter-spacing:-0.02em;line-height:1.1;margin-bottom:16px;max-width:720px;text-wrap:balance}
+.section-desc{font-size:17px;color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:48px;text-wrap:pretty}
+
+/* postings row */
+.flyers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+
+
+/* audience */
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.a-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;transition:border-color 150ms var(--ease)}
+.a-card:hover{border-color:var(--line-strong)}
+.a-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--text);margin-bottom:24px}
+.a-card h3{font-size:22px;font-weight:500;margin-bottom:8px}
+.a-card p{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:24px}
+.a-features{list-style:none;display:flex;flex-direction:column;gap:12px}
+.a-features li{font-size:14px;color:var(--text);display:flex;align-items:flex-start;gap:12px;line-height:1.45}
+.a-features .i{width:16px;height:16px;color:var(--muted);margin-top:2px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.step-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;color:var(--muted)}
+.step-num{font-size:13px}
+.step h3{font-size:18px;font-weight:500;margin-bottom:8px}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* faq */
+.faq{max-width:720px;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;background:none;border:none;color:var(--text);font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.faq-q .i{color:var(--muted);transition:transform 200ms var(--ease)}
+.faq-item.open .faq-q .i{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 32px 20px 0;font-size:15px;color:var(--muted);line-height:1.65}
 .faq-item.open .faq-a{display:block}
-.cta-section{position:relative;z-index:1;text-align:center;padding:100px 24px}
-.cta-section h2{font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-2px;color:var(--text);margin-bottom:16px}
-.cta-section p{font-size:16px;color:var(--muted);margin-bottom:40px;font-weight:300}
-footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.footer-logo{font-size:18px;font-weight:900;color:var(--text)}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a{font-size:12px;color:var(--dim);text-decoration:none;cursor:pointer;transition:color 0.15s}
-.footer-links a:hover{color:var(--muted)}
-.footer-copy{font-size:12px;color:var(--dim);width:100%;margin-top:8px}
-.divider{height:1px;background:var(--border);position:relative;z-index:1;margin:0 32px}
-.legal-page{display:none;max-width:720px;margin:0 auto;padding:120px 32px 80px;position:relative;z-index:1}
+
+/* closing cta */
+.cta{max-width:1200px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.cta h2{font-size:clamp(32px,3.6vw,44px);font-weight:500;letter-spacing:-0.02em;line-height:1.1;margin-bottom:12px}
+.cta p{font-size:17px;color:var(--muted)}
+.waitlist-2{grid-template-columns:1.4fr 1fr auto}
+.waitlist-2 .field-email{grid-column:auto}
+
+footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 150ms var(--ease)}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{font-size:13px;color:var(--muted)}
+
+/* legal */
+.legal-page{display:none;max-width:720px;margin:0 auto;padding:128px 32px 96px}
 .legal-page.active{display:block}
-.legal-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:40px;text-decoration:none}
-.legal-page h1{font-size:36px;font-weight:900;color:var(--text);margin-bottom:6px}
-.legal-date{font-size:13px;color:var(--dim);margin-bottom:40px}
-.legal-page h2{font-size:18px;font-weight:700;color:var(--text);margin:32px 0 10px}
-.legal-page p,.legal-page li{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:10px;font-weight:300}
+.legal-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;margin-bottom:40px;text-decoration:none}
+.legal-back:hover{color:var(--text)}
+.legal-page h1{font-size:36px;font-weight:500;letter-spacing:-0.02em;margin-bottom:8px}
+.legal-date{font-size:13px;color:var(--muted);margin-bottom:40px}
+.legal-page h2{font-size:18px;font-weight:500;margin:32px 0 12px}
+.legal-page p,.legal-page li{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:8px}
 .legal-page ul{padding-left:20px;margin-bottom:12px}
-.legal-page a{color:var(--platinum)}
-#main-content{display:block}
-@media(max-width:768px){nav{padding:14px 20px}.nav-links{display:none}.audience-grid,.steps-grid{grid-template-columns:1fr}.stat+.stat{border-left:none;border-top:1px solid var(--border)}.stats{flex-direction:column}.divider{margin:0 20px}footer{flex-direction:column;padding:32px 24px}.waitlist-row{flex-wrap:wrap;padding:10px}.waitlist-row input{flex:1 1 100%;height:40px}.waitlist-row select{flex:1 1 auto;height:40px}.waitlist-row .btn-submit{flex:1 1 100%}}
+.legal-page a{color:var(--text)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:48px;min-height:0;padding:112px 24px 64px}
+  .stack{width:340px}
+  .flyers{grid-template-columns:repeat(2,1fr)}
+  .audience,.steps{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;align-items:start}
+}
+@media (max-width:640px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .section,.cta{padding:72px 20px}
+  .hero{padding:104px 20px 56px}
+  .hero-desc{font-size:17px}
+  .waitlist,.waitlist-2{grid-template-columns:1fr 1fr}
+  .waitlist-2 .field-email{grid-column:1/-1}
+  .waitlist .btn,.waitlist-2 .btn{grid-column:1/-1}
+  .flyers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 8px;gap:12px;scrollbar-width:none}
+  .flyers::-webkit-scrollbar{display:none}
+  .flyers .post{flex:0 0 300px;scroll-snap-align:start}
+  .stat{padding:20px 8px}
+  .stat-num{font-size:20px}
+  .stack{width:300px}
+  .a-card{padding:24px}
+  footer{padding:32px 20px;flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /><circle cx="18" cy="16" r="3" /><circle cx="6" cy="19" r="3" /></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-laugh" viewBox="0 0 24 24"><path d="M15 10V9" /><path d="M7.084 14.302a5.12 5.12 0 0 0 9.833 0 .24.24 0 0 0-.235-.302H7.32a.24.24 0 0 0-.235.302" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" /><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol></svg>
+
 <nav>
-  <a class="nav-logo" onclick="showMain()">locay</a>
-  <ul class="nav-links">
-    <li><a href="#how-it-works">how it works</a></li>
-    <li><a href="#for-planners">for planners</a></li>
-    <li><a href="#faq">faq</a></li>
-    <li><a onclick="showPrivacy()">privacy</a></li>
-    <li><a onclick="showTerms()">terms</a></li>
-    <button class="nav-cta" onclick="document.getElementById('wl-email').focus();window.scrollTo({top:0,behavior:'smooth'})">join waitlist</button>
-  </ul>
+  <a class="logo" onclick="showMain()">locay</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#how-it-works">how it works</a></li>
+      <li><a href="#for-planners">for planners</a></li>
+      <li><a href="#faq">faq</a></li>
+    </ul>
+    <button class="btn btn-sm" onclick="showMain();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('wl-email').focus({preventScroll:true})">join waitlist</button>
+  </div>
 </nav>
+
 <div id="main-content">
 <section class="hero">
-  <div class="hero-eyebrow"><span class="dot"></span>Beta launching soon</div>
-  <h1>locay</h1>
-  <p class="hero-sub">nightlife, found.</p>
-  <p class="hero-desc">Stop scrolling five apps to find one good night out. Locay puts <strong>the best <span id="rotating-city">NYC</span> events</strong> in a single swipe feed.</p>
-  <div class="waitlist-wrap">
-    <form class="waitlist-row" onsubmit="handleWaitlist(event)">
-      <input id="wl-email" name="email" type="email" placeholder="your@email.com" required/>
-      <select id="wl-city" name="city" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
-      <select id="wl-role" name="role"><option value="attendee">I want to find events</option><option value="planner">I want to list events</option></select>
-      <button type="submit" class="btn-submit">join waitlist</button>
+  <div>
+    <p class="hero-status">beta launching soon, new york first</p>
+    <h1>nightlife, found</h1>
+    <p class="hero-desc">Stop scrolling five apps to find one good night out. Locay puts <strong>the best NYC events</strong> in a single swipe feed.</p>
+    <form class="waitlist" onsubmit="handleWaitlist(event)">
+      <input class="field field-email" id="wl-email" name="email" type="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" required/>
+      <select class="field" id="wl-city" name="city" aria-label="City" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
+      <select class="field" id="wl-role" name="role" aria-label="What you want to do"><option value="attendee">find events</option><option value="planner">list events</option></select>
+      <button type="submit" class="btn">join waitlist</button>
     </form>
-    <div class="success-msg" id="success-msg">You are on the list. We will reach out before launch.</div>
-    <p class="waitlist-note">No spam. No noise. Just your next night out.</p>
+    <div class="admit" id="success-msg" role="status">
+      <div class="admit-top"><svg class="i"><use href="#i-check"/></svg>You're on the list. We'll email you before launch.</div>
+      <div class="perf"></div>
+      <div class="admit-bottom mono"><span>admit one</span><span>locay beta · nyc</span></div>
+    </div>
+    <p class="form-error" id="error-msg" role="alert">Something went wrong. Try again in a moment.</p>
+    <p class="waitlist-note">We only email about the launch.</p>
+  </div>
+
+  <div class="stack" aria-hidden="true">
+    <div class="card-back b1"></div>
+    <div class="card-back b2"></div>
+    <article class="post"><div class="pw"><div class="poster photo p-night" role="img" aria-label="People dancing under red light in a club" style="--img:url(https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Nocturne Collective presents</div><div><div class="pb">IYKYK<br>Fridays</div><div class="ps pk" style="opacity:.9;margin-top:4cqw">DJ Solé · Kaya b2b Romeo<br>Marcus Vance</div></div><div class="pf"><span>Fri 01.08</span><span>10pm–4am</span><span>Bushwick</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-moon"/></svg>night party</div>
+<div class="post-head"><div><h3 class="post-title">IYKYK Fridays</h3><p class="post-host">by Nocturne Collective</p></div><span class="post-saved on"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">148</span> saved</span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">fri jan 8 · 10:00 pm–4:00 am</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>The Loading Dock <span class="sub">· Bushwick, Brooklyn</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>$25 advance · $35 door <span class="sub">· 21+</span></span></li>
+</ul></div></article>
+    <div class="swipe-actions"><span class="swipe-btn"><svg class="i"><use href="#i-x"/></svg></span><span class="swipe-btn"><svg class="i"><use href="#i-heart"/></svg></span></div>
   </div>
 </section>
+
 <div class="stats">
   <div class="stat"><span class="stat-num">NYC</span><span class="stat-label">launching first</span></div>
-  <div class="stat"><span class="stat-num">21-35</span><span class="stat-label">target demographic</span></div>
   <div class="stat"><span class="stat-num">6</span><span class="stat-label">event categories</span></div>
-  <div class="stat"><span class="stat-num">2 min</span><span class="stat-label">to list your event</span></div>
+  <div class="stat"><span class="stat-num">free</span><span class="stat-label">for attendees</span></div>
 </div>
-<div class="divider"></div>
-<section class="section" id="how-it-works">
+
+<section class="section" id="the-feed">
   <span class="section-label">the experience</span>
   <h2>your city's nightlife in a swipe feed</h2>
-  <p class="section-desc">Every swipe teaches Locay what to surface next. Underground parties, rooftop raves, live jazz, comedy nights, wellness events — all in one place.</p>
+  <p class="section-desc">Every swipe teaches Locay what to surface next. Underground parties, rooftop raves, live jazz, comedy nights and wellness events, all in one place.</p>
+  <div class="flyers" aria-label="Example events">
+    <article class="post"><div class="pw"><div class="poster photo p-night" role="img" aria-label="People dancing under red light in a club" style="--img:url(https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Nocturne Collective presents</div><div><div class="pb">IYKYK<br>Fridays</div><div class="ps pk" style="opacity:.9;margin-top:4cqw">DJ Solé · Kaya b2b Romeo<br>Marcus Vance</div></div><div class="pf"><span>Fri 01.08</span><span>10pm–4am</span><span>Bushwick</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-moon"/></svg>night party</div>
+<div class="post-head"><div><h3 class="post-title">IYKYK Fridays</h3><p class="post-host">by Nocturne Collective</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">148</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">fri jan 8 · 10:00 pm–4:00 am</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>The Loading Dock <span class="sub">· Bushwick, Brooklyn</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>$25 advance · $35 door <span class="sub">· 21+</span></span></li>
+</ul><p class="post-desc">House and Afro-house till close. All black encouraged. Warehouse room, coat check, no re-entry after 1.</p></div></article>
+    <article class="post"><div class="pw"><div class="poster photo p-day" role="img" aria-label="Friends celebrating at a rooftop party" style="--img:url(https://images.unsplash.com/photo-1758272133693-d2124dbe00de?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Sundae Sound</div><div><div class="pb">Soft<br>Serve</div><div class="ps">a day party, heated courtyard</div></div><div class="pf"><span>Sat 01.09</span><span>1–8pm</span><span>Williamsburg</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-sun"/></svg>day party</div>
+<div class="post-head"><div><h3 class="post-title">Soft Serve Day Party</h3><p class="post-host">by Sundae Sound</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">96</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">sat jan 9 · 1:00–8:00 pm</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>Kent Ave Courtyard <span class="sub">· Williamsburg, Brooklyn</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>$20 <span class="sub">· 21+</span></span></li>
+</ul><p class="post-desc">Disco and R&B under heat lamps, frozen drinks, soft serve truck.</p></div></article>
+    <article class="post"><div class="pw"><div class="poster photo p-music" role="img" aria-label="A jazz quartet on stage" style="--img:url(https://images.unsplash.com/photo-1541804627596-3b5b9ef58c93?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Cellar 33 · late set</div><div><div class="pb">Late<br>Jazz</div><div class="ps">The Ellis Moore Trio, second set</div></div><div class="pf"><span>Thu 01.07</span><span>11pm</span><span>W. Village</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-music"/></svg>live music</div>
+<div class="post-head"><div><h3 class="post-title">Late Jazz, Second Set</h3><p class="post-host">by The Ellis Moore Trio</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">64</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">thu jan 7 · 11:00 pm</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>Cellar 33 <span class="sub">· West Village, Manhattan</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>$15 · one drink minimum <span class="sub">· 21+</span></span></li>
+</ul><p class="post-desc">Standards and originals in a 40-seat basement room. Arrive early for a table.</p></div></article>
+    <article class="post"><div class="pw"><div class="poster photo p-well" role="img" aria-label="Runners on a city street" style="--img:url(https://images.unsplash.com/photo-1760315972424-1637530daead?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Northside Run Club</div><div><div class="pb">5K</div><div class="ps">run, then cold plunge and coffee</div></div><div class="pf"><span>Sun 01.10</span><span>9am</span><span>Greenpoint</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-leaf"/></svg>health and wellness</div>
+<div class="post-head"><div><h3 class="post-title">Run Club and Cold Plunge</h3><p class="post-host">by Northside Run Club</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">212</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">sun jan 10 · 9:00 am</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>McCarren Park track <span class="sub">· Greenpoint, Brooklyn</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>free <span class="sub">· all ages</span></span></li>
+</ul><p class="post-desc">Easy 5K at conversation pace, then plunge tubs and coffee on the corner.</p></div></article>
+    <article class="post"><div class="pw"><div class="poster photo p-talk" role="img" aria-label="An audience in a dark auditorium" style="--img:url(https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Fireside chat · vol. 12</div><div><div class="pb">Founders<br>After Dark</div><div class="ps" style="opacity:.75">Three operators on building in NYC. Drinks after.</div></div><div class="pf"><span>Wed 01.06</span><span>7pm</span><span>Flatiron</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-mic"/></svg>speaking</div>
+<div class="post-head"><div><h3 class="post-title">Founders After Dark</h3><p class="post-host">by Flatiron Builders</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">57</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">wed jan 6 · 7:00 pm</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>The Assembly Room <span class="sub">· Flatiron, Manhattan</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>$10 <span class="sub">· 21+</span></span></li>
+</ul><p class="post-desc">A fireside chat with three NYC operators, then an open bar hour.</p></div></article>
+    <article class="post"><div class="pw"><div class="poster photo p-comedy" role="img" aria-label="A microphone on an empty stage" style="--img:url(https://images.unsplash.com/photo-1683304554869-8a871c913096?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70)"><div class="pk">Low Ceiling Comedy</div><div><div class="pb">Basement<br>Stand-up</div><div class="ps">8 comics · 1 mic · no cover</div></div><div class="pf"><span>Tue 01.05</span><span>9:30pm</span><span>E. Village</span></div></div></div><div class="perf"></div><div class="post-body">
+<div class="post-type"><svg class="i"><use href="#i-laugh"/></svg>comedy</div>
+<div class="post-head"><div><h3 class="post-title">Basement Stand-Up</h3><p class="post-host">by Low Ceiling Comedy</p></div><span class="post-saved"><svg class="i"><use href="#i-bookmark"/></svg><span class="mono">183</span></span></div>
+<ul class="post-meta">
+<li><svg class="i"><use href="#i-calendar"/></svg><span class="mono">tue jan 5 · 9:30 pm</span></li>
+<li><svg class="i"><use href="#i-map-pin"/></svg><span>Under St. Marks <span class="sub">· East Village, Manhattan</span></span></li>
+<li><svg class="i"><use href="#i-ticket"/></svg><span>free · two drink minimum <span class="sub">· 21+</span></span></li>
+</ul><p class="post-desc">Eight comics, tight sets, one mic. Doors 9.</p><span class="featured">featured</span></div></article>
+  </div>
 </section>
-<div class="divider"></div>
+
 <section class="section" id="for-planners">
   <span class="section-label">who it's for</span>
-  <h2>built for both sides of the night</h2>
+  <h2>for the people going out, and the people throwing it</h2>
   <p class="section-desc">Locay connects the people looking for a great time with the people creating it.</p>
-  <div class="audience-grid">
+  <div class="audience">
     <div class="a-card">
-      <span class="a-icon">🎉</span>
+      <span class="a-icon"><svg class="i"><use href="#i-ticket"/></svg></span>
       <h3>for attendees</h3>
       <p>One feed. Every event worth going to. Swipe to save, show up.</p>
       <ul class="a-features">
-        <li>Swipe through a personalized feed of events</li>
-        <li>Save events to your calendar with one swipe</li>
-        <li>See what's trending near you</li>
-        <li>Night parties, day parties, live music and more</li>
-        <li>24-hour reminders before saved events</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Swipe through a personalized feed of events</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Save events to your calendar with one swipe</li>
+        <li><svg class="i"><use href="#i-check"/></svg>See what's trending near you</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Night parties, day parties, live music and more</li>
       </ul>
     </div>
     <div class="a-card">
-      <span class="a-icon">📣</span>
+      <span class="a-icon"><svg class="i"><use href="#i-megaphone"/></svg></span>
       <h3>for planners and venues</h3>
       <p>Reach nightlife regulars actively looking for something to do this weekend.</p>
       <ul class="a-features">
-        <li>List your event in under 2 minutes</li>
-        <li>Reach attendees aged 21-35</li>
-        <li>Boost for priority placement in the feed</li>
-        <li>Track saves and engagement in real time</li>
-        <li>Build a following for your events</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Reach attendees aged 21 to 35</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Boost for priority placement in the feed</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Track saves and engagement in real time</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Build a following for your events</li>
       </ul>
     </div>
   </div>
 </section>
-<div class="divider"></div>
-<section class="section">
+
+<section class="section" id="how-it-works">
   <span class="section-label">how it works</span>
-  <h2>three steps to your next night out</h2>
+  <h2>set your city, swipe, show up</h2>
   <p class="section-desc">Finding a good event should be as easy as choosing what to watch.</p>
-  <div class="steps-grid">
-    <div class="step"><span class="step-num">01</span><span class="step-emoji">📍</span><h4>set your city</h4><p>Allow location or type your city. We pull the best upcoming events near you.</p></div>
-    <div class="step"><span class="step-num">02</span><span class="step-emoji">👆</span><h4>swipe to decide</h4><p>Swipe right to save. Each card shows date, price, vibe, and how many people already saved it.</p></div>
-    <div class="step"><span class="step-num">03</span><span class="step-emoji">🎉</span><h4>show up</h4><p>Your saved events live in your calendar. We remind you 24 hours before. Tap for tickets.</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-head"><svg class="i"><use href="#i-map-pin"/></svg><span class="step-num mono">01</span></div><h3>set your city</h3><p>Allow location or type your city. We pull the best upcoming events near you.</p></div>
+    <div class="step"><div class="step-head"><svg class="i"><use href="#i-hand"/></svg><span class="step-num mono">02</span></div><h3>swipe to decide</h3><p>Swipe right to save. Each card shows date, price, vibe, and how many people already saved it.</p></div>
+    <div class="step"><div class="step-head"><svg class="i"><use href="#i-calendar-check"/></svg><span class="step-num mono">03</span></div><h3>show up</h3><p>Your saved events live in your calendar, and we remind you the day before. Tap for tickets.</p></div>
   </div>
 </section>
-<div class="divider"></div>
+
 <section class="section" id="faq">
   <span class="section-label">questions</span>
   <h2>things people ask</h2>
-  <p class="section-desc">Everything you need to know before you join.</p>
-  <div class="faq-list">
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">When does Locay launch?<span class="faq-arrow">v</span></button><div class="faq-a">We are currently in beta. Join the waitlist to be first when we open to the public.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What kinds of events are on Locay?<span class="faq-arrow">v</span></button><div class="faq-a">Night parties, day parties, live music, health and wellness, speaking engagements, comedy, and more.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is Locay free for attendees?<span class="faq-arrow">v</span></button><div class="faq-a">Yes. Discovering and saving events is completely free. Ticket prices are set by the event organizer.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I list my event?<span class="faq-arrow">v</span></button><div class="faq-a">Create a planner account, tap the plus tab, select your event type, fill in the details, and publish. Under 2 minutes.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What cities does Locay cover?<span class="faq-arrow">v</span></button><div class="faq-a">Launching in New York City first. More cities coming based on demand.</div></div>
+  <div class="faq" style="margin-top:32px">
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">when does Locay launch?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">We are in beta now. Join the waitlist to be first in when we open to the public.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">what kinds of events are on Locay?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Night parties, day parties, live music, health and wellness, speaking engagements, comedy, and more.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">is Locay free for attendees?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Yes. Discovering and saving events is free. Ticket prices are set by the event organizer.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">how do I list my event?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Create a planner account, tap the plus tab, pick your event type, fill in the details and publish.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">what cities does Locay cover?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">New York City first. More cities follow based on demand, so tell us yours when you sign up.</div></div>
   </div>
 </section>
-<div class="divider"></div>
-<section class="cta-section">
-  <h2>your next night out starts here</h2>
-  <p>Join the waitlist. Be first.</p>
-  <form class="waitlist-row" style="max-width:560px;margin:0 auto" onsubmit="handleWaitlist2(event)">
-    <input id="wl-email-2" name="email" type="email" placeholder="your@email.com" required/>
-    <select id="wl-city-2" name="city" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
-    <button type="submit" class="btn-submit">join waitlist</button>
-  </form>
-  <div class="success-msg" id="success-msg-2" style="max-width:560px;margin:12px auto 0">You are on the list. We will reach out before launch.</div>
+
+<section class="cta">
+  <div>
+    <h2>get on the list for the NYC beta</h2>
+    <p>We'll email you once the beta opens.</p>
+  </div>
+  <div>
+    <form class="waitlist waitlist-2" onsubmit="handleWaitlist2(event)">
+      <input class="field field-email" id="wl-email-2" name="email" type="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" required/>
+      <select class="field" id="wl-city-2" name="city" aria-label="City" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
+      <button type="submit" class="btn">join waitlist</button>
+    </form>
+    <div class="admit" id="success-msg-2" role="status">
+      <div class="admit-top"><svg class="i"><use href="#i-check"/></svg>You're on the list. We'll email you before launch.</div>
+      <div class="perf"></div>
+      <div class="admit-bottom mono"><span>admit one</span><span>locay beta · nyc</span></div>
+    </div>
+    <p class="form-error" id="error-msg-2" role="alert">Something went wrong. Try again in a moment.</p>
+  </div>
 </section>
+
 <footer>
-  <span class="footer-logo">locay</span>
+  <a class="logo" onclick="showMain()">locay</a>
   <div class="footer-links">
     <a onclick="showPrivacy()">privacy policy</a>
     <a onclick="showTerms()">terms of service</a>
     <a href="mailto:support@locayapp.com">support@locayapp.com</a>
   </div>
-  <p class="footer-copy">2026 Locay. All rights reserved.</p>
+  <p class="footer-copy">© 2026 Locay · sample event photos from <a href="https://unsplash.com" style="color:inherit">Unsplash</a></p>
 </footer>
 </div>
+
 <div id="privacy-page" class="legal-page">
-  <a class="legal-back" onclick="showMain()">back to locay</a>
-  <h1>Privacy Policy</h1><p class="legal-date">Last updated: October 4, 2026</p>
+  <a class="legal-back" onclick="showMain()"><svg class="i"><use href="#i-arrow-left"/></svg>back to locay</a>
+  <h1>Privacy policy</h1><p class="legal-date">Last updated October 4, 2026</p>
   <p>Locay operates the Locay mobile application. This Privacy Policy explains how we collect, use, and protect your information.</p>
-  <h2>Information We Collect</h2>
+  <h2>Information we collect</h2>
   <ul><li>Account information: Email address and display name via Clerk.</li><li>Location data: With your permission, to show nearby events.</li><li>Usage data: Events you view, swipe on, and save.</li><li>Session data: Timestamps and duration to improve performance.</li></ul>
-  <h2>How We Use Your Information</h2>
+  <h2>How we use your information</h2>
   <ul><li>To show relevant events near you</li><li>To save events to your calendar</li><li>To send reminders about upcoming events</li><li>To improve your experience</li></ul>
-  <h2>Information Sharing</h2><p>We do not sell your data. We share only with Clerk, service providers under confidentiality agreements, and when required by law.</p>
+  <h2>Information sharing</h2><p>We do not sell your data. We share only with Clerk, service providers under confidentiality agreements, and when required by law.</p>
   <h2>Contact</h2><p><a href="mailto:support@locayapp.com">support@locayapp.com</a></p>
 </div>
 <div id="terms-page" class="legal-page">
-  <a class="legal-back" onclick="showMain()">back to locay</a>
-  <h1>Terms of Service</h1><p class="legal-date">Last updated: October 4, 2026</p>
+  <a class="legal-back" onclick="showMain()"><svg class="i"><use href="#i-arrow-left"/></svg>back to locay</a>
+  <h1>Terms of service</h1><p class="legal-date">Last updated October 4, 2026</p>
   <p>These Terms govern your use of the Locay mobile application. By using the App you agree to these Terms.</p>
   <h2>Eligibility</h2><p>You must be at least 18 years old to use Locay.</p>
-  <h2>User Accounts</h2><p>You are responsible for your account and all activity under it.</p>
-  <h2>Event Listings</h2><p>Locay is a discovery platform. We do not organize or host events. Details are provided by third-party organizers.</p>
-  <h2>Acceptable Use</h2><ul><li>No unlawful use</li><li>No false event listings</li><li>No harassment</li><li>No unauthorized system access</li></ul>
-  <h2>Limitation of Liability</h2><p>To the fullest extent permitted by law, Locay is not liable for indirect damages from use of the App.</p>
+  <h2>User accounts</h2><p>You are responsible for your account and all activity under it.</p>
+  <h2>Event listings</h2><p>Locay is a discovery platform. We do not organize or host events. Details are provided by third-party organizers.</p>
+  <h2>Acceptable use</h2><ul><li>No unlawful use</li><li>No false event listings</li><li>No harassment</li><li>No unauthorized system access</li></ul>
+  <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Locay is not liable for indirect damages from use of the App.</p>
   <h2>Contact</h2><p><a href="mailto:support@locayapp.com">support@locayapp.com</a></p>
 </div>
+
 <script>
-const cities=['NYC','Atlanta','LA','Chicago','Miami','Houston','DC','Brooklyn','Philly','Detroit','Dallas','New Orleans','Austin','Fort Lauderdale','San Francisco'];
-let cityIndex=0;
-const cityEl=document.getElementById('rotating-city');
-function rotateCity(){cityEl.style.opacity='0';cityEl.style.transform='translateY(-8px)';setTimeout(()=>{cityIndex=(cityIndex+1)%cities.length;cityEl.textContent=cities[cityIndex];cityEl.style.opacity='1';cityEl.style.transform='translateY(0)'},300)}
-setInterval(rotateCity,2000);
-const canvas=document.getElementById('bg-canvas');
-const ctx=canvas.getContext('2d');
-let W,H,particles,time=0;
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
-function initParticles(){particles=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+0.3,speed:Math.random()*0.3+0.1,angle:Math.random()*Math.PI*2,drift:(Math.random()-0.5)*0.01,opacity:Math.random()*0.4+0.05}))}
-function drawWave(yBase,amp,freq,phase,color,alpha){ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=2){const y=yBase+Math.sin(x*freq+phase+time)*amp+Math.sin(x*freq*0.5+phase*1.3+time*0.7)*amp*0.5;ctx.lineTo(x,y)}ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle='rgba('+color+','+alpha+')';ctx.fill()}
-function animate(){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070709');g.addColorStop(0.5,'#090d10');g.addColorStop(1,'#0d1318');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);drawWave(H*0.82,30,0.004,0,'42,56,64',0.3);drawWave(H*0.86,22,0.006,1.5,'53,104,120',0.2);drawWave(H*0.90,16,0.008,3,'83,104,120',0.15);drawWave(H*0.94,12,0.010,4.5,'100,130,150',0.1);particles.forEach(p=>{p.angle+=p.drift;p.x+=Math.cos(p.angle)*p.speed;p.y+=Math.sin(p.angle)*p.speed*0.5-0.08;if(p.y<-10)p.y=H+10;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(229,228,226,'+p.opacity+')';ctx.fill()});time+=0.008;requestAnimationFrame(animate)}
-resize();initParticles();animate();
-window.addEventListener('resize',()=>{resize();initParticles()});
 function showMain(){document.getElementById('main-content').style.display='block';document.getElementById('privacy-page').classList.remove('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showPrivacy(){document.getElementById('main-content').style.display='none';document.getElementById('privacy-page').classList.add('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showTerms(){document.getElementById('main-content').style.display='none';document.getElementById('terms-page').classList.add('active');document.getElementById('privacy-page').classList.remove('active');window.scrollTo(0,0)}
 const WAITLIST_URL='https://script.google.com/macros/s/AKfycbxCWef0NnDu55T2-6KrzB7HOblzqKwk_tvcIsDaJH1H9i7NONjx9KjeR34poTyPAOK2lg/exec';
-function submitWaitlist(e,successId){
+function submitWaitlist(e,successId,errorId){
   e.preventDefault();
   const form=e.target;
-  const btn=form.querySelector('.btn-submit');
-  btn.disabled=true;btn.textContent='joining...';
+  const btn=form.querySelector('.btn');
+  const err=document.getElementById(errorId);
+  err.style.display='none';
+  btn.disabled=true;btn.textContent='joining…';
   fetch(WAITLIST_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
     .then(()=>{form.style.display='none';document.getElementById(successId).style.display='block'})
-    .catch(()=>{btn.disabled=false;btn.textContent='join waitlist';alert('Something went wrong. Please try again.')});
+    .catch(()=>{btn.disabled=false;btn.textContent='join waitlist';err.style.display='block'});
 }
-function handleWaitlist(e){submitWaitlist(e,'success-msg')}
-function handleWaitlist2(e){submitWaitlist(e,'success-msg-2')}
-function toggleFaq(btn){btn.closest('.faq-item').classList.toggle('open')}
+function handleWaitlist(e){submitWaitlist(e,'success-msg','error-msg')}
+function handleWaitlist2(e){submitWaitlist(e,'success-msg-2','error-msg-2')}
+function toggleFaq(btn){const open=btn.closest('.faq-item').classList.toggle('open');btn.setAttribute('aria-expanded',open)}
 </script>
 </body>
 </html>
