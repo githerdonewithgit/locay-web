@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Locay · nightlife, found</title>
-<meta name="description" content="Locay puts the best events in your city in one swipe feed. Launching in New York first. Join the waitlist."/>
+<meta name="description" content="Locay puts the best events in your city in one swipe feed. Join the waitlist."/>
 <meta name="theme-color" content="#070709"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -55,6 +55,7 @@ select.field option{background:var(--surface-2);color:var(--text)}
 .hero h1{font-size:clamp(48px,6.4vw,84px);font-weight:500;line-height:1;letter-spacing:-0.03em;margin-bottom:24px;text-wrap:balance}
 .hero-desc{font-size:19px;color:var(--muted);max-width:480px;line-height:1.55;margin-bottom:40px;text-wrap:pretty}
 .hero-desc strong{color:var(--text);font-weight:500}
+#rotating-city{display:inline-block;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
 
 .waitlist{max-width:520px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .waitlist .field-email{grid-column:1/-1}
@@ -284,9 +285,9 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
 <div id="main-content">
 <section class="hero">
   <div>
-    <p class="hero-status">beta launching soon, new york first</p>
+    <p class="hero-status">beta launching soon</p>
     <h1>nightlife, found</h1>
-    <p class="hero-desc">Stop scrolling five apps to find one good night out. Locay puts <strong>the best NYC events</strong> in a single swipe feed.</p>
+    <p class="hero-desc">Stop scrolling five apps to find one good night out. Locay puts <strong>the best <span id="rotating-city">NYC</span> events</strong> in a single swipe feed.</p>
     <form class="waitlist" onsubmit="handleWaitlist(event)">
       <input class="field field-email" id="wl-email" name="email" type="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" required/>
       <select class="field" id="wl-city" name="city" aria-label="City" required><option value="" disabled selected>your city</option><option value="New York City">New York City</option><option value="Austin">Austin</option><option value="Fort Lauderdale">Fort Lauderdale</option><option value="San Francisco">San Francisco</option><option value="Other">Other</option></select>
@@ -296,7 +297,7 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <div class="admit" id="success-msg" role="status">
       <div class="admit-top"><svg class="i"><use href="#i-check"/></svg>You're on the list. We'll email you before launch.</div>
       <div class="perf"></div>
-      <div class="admit-bottom mono"><span>admit one</span><span>locay beta · nyc</span></div>
+      <div class="admit-bottom mono"><span>admit one</span><span>locay beta</span></div>
     </div>
     <p class="form-error" id="error-msg" role="alert">Something went wrong. Try again in a moment.</p>
     <p class="waitlist-note">We only email about the launch.</p>
@@ -318,7 +319,6 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
 </section>
 
 <div class="stats">
-  <div class="stat"><span class="stat-num">NYC</span><span class="stat-label">launching first</span></div>
   <div class="stat"><span class="stat-num">6</span><span class="stat-label">event categories</span></div>
   <div class="stat"><span class="stat-num">free</span><span class="stat-label">for attendees</span></div>
 </div>
@@ -428,13 +428,13 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">what kinds of events are on Locay?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Night parties, day parties, live music, health and wellness, speaking engagements, comedy, and more.</div></div>
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">is Locay free for attendees?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Yes. Discovering and saving events is free. Ticket prices are set by the event organizer.</div></div>
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">how do I list my event?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Create a planner account, tap the plus tab, pick your event type, fill in the details and publish.</div></div>
-    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">what cities does Locay cover?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">New York City first. More cities follow based on demand, so tell us yours when you sign up.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">what cities does Locay cover?<svg class="i"><use href="#i-chevron-down"/></svg></button><div class="faq-a">All of them. Locay opens to every market at launch. Tell us your city when you sign up so we know where to start.</div></div>
   </div>
 </section>
 
 <section class="cta">
   <div>
-    <h2>get on the list for the NYC beta</h2>
+    <h2>get on the list for the beta</h2>
     <p>We'll email you once the beta opens.</p>
   </div>
   <div>
@@ -446,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <div class="admit" id="success-msg-2" role="status">
       <div class="admit-top"><svg class="i"><use href="#i-check"/></svg>You're on the list. We'll email you before launch.</div>
       <div class="perf"></div>
-      <div class="admit-bottom mono"><span>admit one</span><span>locay beta · nyc</span></div>
+      <div class="admit-bottom mono"><span>admit one</span><span>locay beta</span></div>
     </div>
     <p class="form-error" id="error-msg-2" role="alert">Something went wrong. Try again in a moment.</p>
   </div>
@@ -504,6 +504,15 @@ function submitWaitlist(e,successId,errorId){
 }
 function handleWaitlist(e){submitWaitlist(e,'success-msg','error-msg')}
 function handleWaitlist2(e){submitWaitlist(e,'success-msg-2','error-msg-2')}
+const cities=['NYC','Austin','Fort Lauderdale','San Francisco'];
+const cityEl=document.getElementById('rotating-city');
+let cityIndex=0;
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{
+    cityEl.style.opacity='0';cityEl.style.transform='translateY(-4px)';
+    setTimeout(()=>{cityIndex=(cityIndex+1)%cities.length;cityEl.textContent=cities[cityIndex];cityEl.style.opacity='1';cityEl.style.transform='translateY(0)'},200);
+  },3000);
+}
 function toggleFaq(btn){const open=btn.closest('.faq-item').classList.toggle('open');btn.setAttribute('aria-expanded',open)}
 </script>
 </body>
