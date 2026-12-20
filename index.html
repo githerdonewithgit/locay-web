@@ -221,12 +221,49 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
 .legal-page ul{padding-left:20px;margin-bottom:12px}
 .legal-page a{color:var(--text)}
 
+
+/* video backdrops */
+.hero-wrap,.cta-wrap{position:relative;isolation:isolate;overflow:hidden}
+.reel,.reel video,.cta-bg,.cta-bg video{position:absolute;inset:0;width:100%;height:100%}
+.reel,.cta-bg{z-index:-2;background:#070709}
+.reel video,.cta-bg video{object-fit:cover;opacity:0;transition:opacity 900ms var(--ease)}
+.reel video.on,.cta-bg video{opacity:1}
+.reel-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,9,0.88) 0%,rgba(7,7,9,0.62) 42%,rgba(7,7,9,0.25) 100%),linear-gradient(to bottom,rgba(7,7,9,0.55) 0%,transparent 22%,transparent 70%,var(--bg) 100%)}
+.reel-tag{position:absolute;left:32px;bottom:28px;display:flex;align-items:center;gap:10px;font:400 12px/1 var(--mono);color:rgba(240,239,237,0.78);letter-spacing:0.02em;transition:opacity 300ms var(--ease)}
+.reel-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(242,169,59,0.18)}
+.reel-dots{position:absolute;right:32px;bottom:30px;display:flex;gap:6px}
+.reel-dots span{width:18px;height:2px;border-radius:1px;background:rgba(240,239,237,0.25);transition:background-color 300ms var(--ease)}
+.reel-dots span.on{background:var(--platinum)}
+.hero h1,.hero-desc{text-shadow:0 2px 24px rgba(0,0,0,0.35)}
+.hero-desc{color:rgba(240,239,237,0.78)}
+.hero-status{color:rgba(240,239,237,0.7)}
+
+/* any hour strip */
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hour{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.hour video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+.hour:hover video{transform:scale(1.04)}
+.hour::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,7,9,0.45) 0%,transparent 30%,transparent 55%,rgba(7,7,9,0.85) 100%)}
+.hour-time,.hour-cap{position:absolute;z-index:1;left:20px;right:20px}
+.hour-time{top:18px;font:500 13px/1 var(--mono);color:#fff}
+.hour-cap{bottom:20px}
+.hour-cap strong{display:block;font-size:20px;font-weight:500;letter-spacing:-0.01em;color:#fff;margin-bottom:4px}
+.hour-cap span{font-size:13px;color:rgba(240,239,237,0.75)}
+
+.cta-wrap{border-top:1px solid var(--line)}
+.cta-bg video{filter:saturate(0.9)}
+.cta-wrap .reel-shade{background:linear-gradient(to bottom,var(--bg) 0%,rgba(7,7,9,0.55) 30%,rgba(7,7,9,0.7) 100%)}
+.cta-wrap .cta{padding:160px 32px 128px}
+.cta-wrap .cta p{color:rgba(240,239,237,0.78)}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:48px;min-height:0;padding:112px 24px 64px}
   .stack{width:340px}
   .flyers{grid-template-columns:repeat(2,1fr)}
   .audience,.steps{grid-template-columns:1fr}
   .cta{grid-template-columns:1fr;align-items:start}
+  .hours{grid-template-columns:repeat(2,1fr)}
+  .reel-shade{background:linear-gradient(to bottom,rgba(7,7,9,0.6) 0%,rgba(7,7,9,0.4) 45%,rgba(7,7,9,0.75) 80%,var(--bg) 100%)}
 }
 @media (max-width:640px){
   nav{padding:0 20px}
@@ -245,6 +282,12 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
   .stack{width:300px}
   .a-card{padding:24px}
   footer{padding:32px 20px;flex-direction:column;align-items:flex-start}
+  .reel-tag{left:20px;bottom:20px}
+  .reel-dots{display:none}
+  .hours{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:12px;scrollbar-width:none}
+  .hours::-webkit-scrollbar{display:none}
+  .hour{flex:0 0 240px;scroll-snap-align:start}
+  .cta-wrap .cta{padding:120px 20px 96px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -283,6 +326,9 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
 </nav>
 
 <div id="main-content">
+<div class="hero-wrap">
+<div class="reel" aria-hidden="true"><video class="on" muted playsinline preload="auto" poster="media/miami-drone.jpg"></video><video muted playsinline preload="none"></video></div>
+<div class="reel-shade"></div>
 <section class="hero">
   <div>
     <p class="hero-status">beta launching soon</p>
@@ -317,11 +363,26 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <div class="swipe-actions"><span class="swipe-btn"><svg class="i"><use href="#i-x"/></svg></span><span class="swipe-btn"><svg class="i"><use href="#i-heart"/></svg></span></div>
   </div>
 </section>
+<p class="reel-tag" id="reel-tag" aria-hidden="true">miami · 10:48 pm</p>
+<div class="reel-dots" id="reel-dots" aria-hidden="true"></div>
+</div>
 
 <div class="stats">
   <div class="stat"><span class="stat-num">6</span><span class="stat-label">event categories</span></div>
   <div class="stat"><span class="stat-num">free</span><span class="stat-label">for attendees</span></div>
 </div>
+
+<section class="section" id="any-hour">
+  <span class="section-label">any hour</span>
+  <h2>from beach day to last call</h2>
+  <p class="section-desc">Locay isn't only for 2am. Day parties, sunset rooftops, late dinners and the floor after midnight, all in the same feed.</p>
+  <div class="hours">
+    <figure class="hour"><video muted loop playsinline preload="none" poster="media/t-beach-lifeguard.jpg" data-src="media/t-beach-lifeguard.mp4"></video><span class="hour-time">1:00 pm</span><figcaption class="hour-cap"><strong>beach day</strong><span>volleyball, speakers, sun</span></figcaption></figure>
+    <figure class="hour"><video muted loop playsinline preload="none" poster="media/t-rooftop.jpg" data-src="media/t-rooftop.mp4"></video><span class="hour-time">6:30 pm</span><figcaption class="hour-cap"><strong>rooftop sunset</strong><span>day party, golden hour</span></figcaption></figure>
+    <figure class="hour"><video muted loop playsinline preload="none" poster="media/t-miami-park.jpg" data-src="media/t-miami-park.mp4"></video><span class="hour-time">10:00 pm</span><figcaption class="hour-cap"><strong>ocean drive</strong><span>dinner, then out</span></figcaption></figure>
+    <figure class="hour"><video muted loop playsinline preload="none" poster="media/t-club-purple.jpg" data-src="media/t-club-purple.mp4"></video><span class="hour-time">1:30 am</span><figcaption class="hour-cap"><strong>the floor</strong><span>headliner goes on</span></figcaption></figure>
+  </div>
+</section>
 
 <section class="section" id="the-feed">
   <span class="section-label">the experience</span>
@@ -432,6 +493,9 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
   </div>
 </section>
 
+<div class="cta-wrap">
+<div class="cta-bg" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/nyc-street.jpg" data-src="media/nyc-street.mp4" data-src-sm="media/nyc-street-sm.mp4"></video></div>
+<div class="reel-shade"></div>
 <section class="cta">
   <div>
     <h2>get on the list for the beta</h2>
@@ -451,6 +515,7 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <p class="form-error" id="error-msg-2" role="alert">Something went wrong. Try again in a moment.</p>
   </div>
 </section>
+</div>
 
 <footer>
   <a class="logo" onclick="showMain()">locay</a>
@@ -459,7 +524,7 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
     <a onclick="showTerms()">terms of service</a>
     <a href="mailto:support@locayapp.com">support@locayapp.com</a>
   </div>
-  <p class="footer-copy">© 2026 Locay · sample event photos from <a href="https://unsplash.com" style="color:inherit">Unsplash</a></p>
+  <p class="footer-copy">© 2026 Locay · sample photos from <a href="https://unsplash.com" style="color:inherit">Unsplash</a> · video from <a href="https://www.pexels.com" style="color:inherit">Pexels</a></p>
 </footer>
 </div>
 
@@ -504,7 +569,7 @@ function submitWaitlist(e,successId,errorId){
 }
 function handleWaitlist(e){submitWaitlist(e,'success-msg','error-msg')}
 function handleWaitlist2(e){submitWaitlist(e,'success-msg-2','error-msg-2')}
-const cities=['NYC','Austin','Fort Lauderdale','San Francisco'];
+const cities=['NYC','Miami','Austin','Fort Lauderdale','San Francisco'];
 const cityEl=document.getElementById('rotating-city');
 let cityIndex=0;
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -512,6 +577,48 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     cityEl.style.opacity='0';cityEl.style.transform='translateY(-4px)';
     setTimeout(()=>{cityIndex=(cityIndex+1)%cities.length;cityEl.textContent=cities[cityIndex];cityEl.style.opacity='1';cityEl.style.transform='translateY(0)'},200);
   },3000);
+}
+
+/* video backdrops */
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+const small=window.matchMedia('(max-width:640px)').matches;
+const reel=[
+  ['miami-drone','miami · 10:48 pm'],
+  ['miami-deco','ocean drive, miami beach · 9:15 pm'],
+  ['club-purple','the floor · 1:30 am'],
+  ['beach-aerial','miami beach · 2:00 pm'],
+  ['nyc-skyline','lower manhattan · 4:20 pm'],
+  ['miami-park','south beach · 10:05 pm'],
+  ['concert-red','live set · 11:40 pm']
+];
+const vids=[...document.querySelectorAll('.reel video')];
+const tag=document.getElementById('reel-tag');
+const dots=document.getElementById('reel-dots');
+dots.innerHTML=reel.map(()=>'<span></span>').join('');
+const clipSrc=n=>'media/'+n+(small?'-sm':'')+'.mp4';
+let reelIndex=0,front=0;
+const showClip=i=>{
+  const [name,label]=reel[i];
+  tag.textContent=label;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  if(calm){vids[front].poster='media/'+name+'.jpg';vids[front].classList.add('on');return}
+  const next=vids[1-front];
+  next.src=clipSrc(name);next.poster='media/'+name+'.jpg';
+  next.oncanplay=()=>{next.oncanplay=null;next.play().catch(()=>{});next.classList.add('on');vids[front].classList.remove('on');front=1-front};
+  next.load();
+};
+vids[1].addEventListener('ended',()=>{reelIndex=(reelIndex+1)%reel.length;showClip(reelIndex)});
+vids[0].addEventListener('ended',()=>{reelIndex=(reelIndex+1)%reel.length;showClip(reelIndex)});
+if(calm){showClip(0)}else{front=1;showClip(0)}
+document.addEventListener('visibilitychange',()=>{const v=vids[front];if(calm)return;document.hidden?v.pause():v.play().catch(()=>{})});
+
+const lazy=[...document.querySelectorAll('video[data-src]')];
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target;
+    if(e.isIntersecting){if(!v.src){v.src=(small&&v.dataset.srcSm)||v.dataset.src}v.play().catch(()=>{})}else{v.pause()}
+  }),{rootMargin:'200px 0px'});
+  lazy.forEach(v=>io.observe(v));
 }
 function toggleFaq(btn){const open=btn.closest('.faq-item').classList.toggle('open');btn.setAttribute('aria-expanded',open)}
 </script>
