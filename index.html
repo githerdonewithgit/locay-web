@@ -530,31 +530,36 @@ footer{border-top:1px solid var(--line);padding:32px;max-width:1200px;margin:0 a
 
 <div id="privacy-page" class="legal-page">
   <a class="legal-back" onclick="showMain()"><svg class="i"><use href="#i-arrow-left"/></svg>back to locay</a>
-  <h1>Privacy policy</h1><p class="legal-date">Last updated October 4, 2026</p>
+  <h1>Privacy policy</h1><p class="legal-date">Last updated December 21, 2026</p>
   <p>Locay operates the Locay mobile application. This Privacy Policy explains how we collect, use, and protect your information.</p>
   <h2>Information we collect</h2>
-  <ul><li>Account information: Email address and display name via Clerk.</li><li>Location data: With your permission, to show nearby events.</li><li>Usage data: Events you view, swipe on, and save.</li><li>Session data: Timestamps and duration to improve performance.</li></ul>
+  <ul><li>Account information: Email address and display name via Clerk.</li><li>Location data: With your permission, to show nearby events.</li><li>Usage data: Events you view, swipe on, and save.</li><li>Session data: Timestamps and duration to improve performance.</li><li>Photos you upload: Event flyers you post are stored and shown publicly with your event.</li><li>Analytics: We use PostHog to understand how the app is used.</li></ul>
   <h2>How we use your information</h2>
   <ul><li>To show relevant events near you</li><li>To save events to your calendar</li><li>To send reminders about upcoming events</li><li>To improve your experience</li></ul>
-  <h2>Information sharing</h2><p>We do not sell your data. We share only with Clerk, service providers under confidentiality agreements, and when required by law.</p>
+  <h2>Information sharing</h2><p>We do not sell your data. We share it only with the service providers that run Locay (Clerk for sign-in, PostHog for analytics, Cloudflare for photo storage, Render for hosting) under confidentiality agreements, and when required by law.</p>
+  <h2>Deleting your account</h2><p>You can delete your account any time in the app under Profile, then delete account. This removes your profile, saved events, swipes, reports and any events you posted. You can also email us to ask.</p>
   <h2>Contact</h2><p><a href="mailto:support@locayapp.com">support@locayapp.com</a></p>
 </div>
 <div id="terms-page" class="legal-page">
   <a class="legal-back" onclick="showMain()"><svg class="i"><use href="#i-arrow-left"/></svg>back to locay</a>
-  <h1>Terms of service</h1><p class="legal-date">Last updated October 4, 2026</p>
+  <h1>Terms of service</h1><p class="legal-date">Last updated December 21, 2026</p>
   <p>These Terms govern your use of the Locay mobile application. By using the App you agree to these Terms.</p>
   <h2>Eligibility</h2><p>You must be at least 18 years old to use Locay.</p>
   <h2>User accounts</h2><p>You are responsible for your account and all activity under it.</p>
   <h2>Event listings</h2><p>Locay is a discovery platform. We do not organize or host events. Details are provided by third-party organizers.</p>
   <h2>Acceptable use</h2><ul><li>No unlawful use</li><li>No false event listings</li><li>No harassment</li><li>No unauthorized system access</li></ul>
+  <h2>Content standards and reporting</h2><p>Locay has zero tolerance for objectionable content or abusive users. Listings and photos may not include hate speech, harassment, sexual content, graphic violence, illegal activity, scams or fake events. Anyone can report an event or hide a host from the app. We review reports within 24 hours and remove content, and the accounts that post it, when it breaks these rules.</p>
+  <h2>Listings shared by Locay</h2><p>Some events are found by the Locay team from public listings and posted under the Locay account, with a link to the host's own ticket page. Hosts can contact us to update or remove them.</p>
   <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Locay is not liable for indirect damages from use of the App.</p>
   <h2>Contact</h2><p><a href="mailto:support@locayapp.com">support@locayapp.com</a></p>
 </div>
 
 <script>
-function showMain(){document.getElementById('main-content').style.display='block';document.getElementById('privacy-page').classList.remove('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
+function showMain(){if(location.hash)history.replaceState(null,'',location.pathname);document.getElementById('main-content').style.display='block';document.getElementById('privacy-page').classList.remove('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showPrivacy(){document.getElementById('main-content').style.display='none';document.getElementById('privacy-page').classList.add('active');document.getElementById('terms-page').classList.remove('active');window.scrollTo(0,0)}
 function showTerms(){document.getElementById('main-content').style.display='none';document.getElementById('terms-page').classList.add('active');document.getElementById('privacy-page').classList.remove('active');window.scrollTo(0,0)}
+function showFromHash(){if(location.hash==='#privacy')showPrivacy();else if(location.hash==='#terms')showTerms()}
+window.addEventListener('hashchange',showFromHash);showFromHash();
 const WAITLIST_URL='https://script.google.com/macros/s/AKfycbxCWef0NnDu55T2-6KrzB7HOblzqKwk_tvcIsDaJH1H9i7NONjx9KjeR34poTyPAOK2lg/exec';
 function submitWaitlist(e,successId,errorId){
   e.preventDefault();
